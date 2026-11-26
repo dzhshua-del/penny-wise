@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f8f4">
+  <meta name="description" content="A calmer way to plan your spending, stay ahead of bills, and make room for what matters.">
+  <title>Pennywise — make every penny feel purposeful</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Pennywise home">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      pennywise<span class="brand-period">.</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#dashboard">Your plan</a>
+      <a href="#transactions">Spending</a>
+      <a href="#split">Split bills</a>
+      <a href="#stories">Stories</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="button button-outline login-trigger" type="button">Log in <span aria-hidden="true">↗</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> A little more clarity, every day</div>
+        <h1>Your money.<br><span>Your kind of</span><br><span class="serif-word">freedom.</span></h1>
+        <p>Make a plan that feels like real life. Know what’s coming, what’s left, and what you can do next.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#dashboard">Make my money plan <span>↗</span></a>
+          <a class="text-link" href="#how-it-works">See how it works <span>↓</span></a>
+        </div>
+        <div class="hero-proof"><div class="avatar-stack"><span>M</span><span>A</span><span>J</span><span>+</span></div><span>More mindful money, one day at a time</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-blob"></div>
+        <div class="hero-sparkle sparkle-one">✳</div><div class="hero-sparkle sparkle-two">✦</div>
+        <div class="floating-note"><span class="note-icon">↗</span><span><b>Look at you go</b><small>Your plan is taking shape</small></span></div>
+        <div class="hero-card">
+          <div class="hero-card-top"><span>YOUR MONTH, IN A NUTSHELL</span><span class="tiny-dots">•••</span></div>
+          <p>Room to breathe.</p>
+          <div class="hero-amount">₹11,500<span>.00</span></div>
+          <div class="hero-card-caption">planned for saving & investing</div>
+          <div class="mini-chart" aria-label="Illustrative savings chart"><i style="height:25%"></i><i style="height:42%"></i><i style="height:35%"></i><i style="height:53%"></i><i style="height:45%"></i><i style="height:69%"></i><i style="height:58%"></i><i style="height:84%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:86%"></i><i style="height:100%"></i></div>
+          <div class="chart-months"><span>JAN</span><span>APR</span><span>AUG</span><span>DEC</span></div>
+        </div>
+        <div class="hero-sticker"><span>✿</span><b>Small steps.<br>Big peace.</b></div>
+        <div class="hero-orbit">GOOD THINGS GROW HERE · GOOD THINGS GROW HERE ·</div>
+      </div>
+      <a class="scroll-cue" href="#dashboard">SCROLL TO YOUR MONEY PLAN <span>↓</span></a>
+    </section>
+
+    <section class="ticker" aria-label="Pennywise values"><div>LESS MONEY STRESS <span>✳</span> MORE EVERYDAY JOY <span>✳</span> YOUR GOALS, ON YOUR TERMS <span>✳</span> LESS MONEY STRESS <span>✳</span> MORE EVERYDAY JOY <span>✳</span> YOUR GOALS, ON YOUR TERMS <span>✳</span></div></section>
+
+    <section class="dashboard-section section-wrap" id="dashboard">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR MONEY HOME</div><h2>A plan for <span class="serif-word">real life.</span></h2></div>
+        <div class="month-picker"><span class="live-dot"></span><span id="currentMonthLabel">This month</span><span>⌄</span></div>
+      </div>
+      <div class="dashboard-grid">
+        <article class="card balance-card">
+          <div class="card-label">YOUR MONTHLY INCOME <span class="tooltip" title="Your take-home income for this month">ⓘ</span></div>
+          <label class="money-input"><span>₹</span><input id="incomeInput" type="number" min="0" step="500" value="52000" aria-label="Monthly income"></label>
+          <div class="balance-divider"></div>
+          <div class="balance-footer"><span>Left after your plan</span><strong id="plannedBalance">₹0</strong></div>
+          <div class="balance-sub" id="balanceMessage">A little room for what matters.</div>
+          <div class="balance-progress"><span id="balanceProgress"></span></div>
+        </article>
+        <article class="card stat-card saving-stat">
+          <div class="stat-top"><span class="stat-icon mint-icon">↗</span><span class="stat-tag">YOUR PLAN</span></div>
+          <div class="card-label">SAVE THIS MONTH</div><strong class="stat-number" id="savingAmount">₹0</strong>
+          <div class="stat-caption">A cushion for future you.</div>
+          <div class="stat-bar"><span id="savingBar"></span></div>
+        </article>
+        <article class="card stat-card invest-stat">
+          <div class="stat-top"><span class="stat-icon peach-icon">✳</span><span class="stat-tag">YOUR PLAN</span></div>
+          <div class="card-label">ROOM TO INVEST</div><strong class="stat-number" id="investAmount">₹0</strong>
+          <div class="stat-caption">Only what feels comfortable.</div>
+          <div class="stat-bar"><span id="investBar"></span></div>
+        </article>
+      </div>
+
+      <div class="planner-grid">
+        <article class="card planner-card">
+          <div class="card-heading"><div><div class="eyebrow">THE BIG PICTURE</div><h3>Where it’s going</h3></div><button class="subtle-button" id="editPlanButton" type="button">Edit plan <span>↗</span></button></div>
+          <div class="plan-content">
+            <div class="donut-wrap"><div class="donut" id="budgetDonut"><div class="donut-center"><strong id="donutPercent">0%</strong><span>of income</span></div></div></div>
+            <div class="budget-legend">
+              <div><span class="legend-dot legend-home"></span><span>Home & living</span><strong id="homeTotal">₹0</strong></div>
+              <div><span class="legend-dot legend-life"></span><span>Everyday life</span><strong id="lifeTotal">₹0</strong></div>
+              <div><span class="legend-dot legend-debt"></span><span>Debt & repayments</span><strong id="debtTotal">₹0</strong></div>
+              <div><span class="legend-dot legend-future"></span><span>Save & invest</span><strong id="futureTotal">₹0</strong></div>
+            </div>
+          </div>
+          <div class="plan-note"><span>✳</span><span id="planNoteText">A balanced plan starts with what matters to you.</span></div>
+        </article>
+
+        <article class="card daily-card">
+          <div class="card-heading"><div><div class="eyebrow">YOUR SPENDING PACE</div><h3>What’s left to spend</h3></div><span class="pace-icon">◷</span></div>
+          <div class="pace-feature"><span>For today</span><strong id="todayRemaining">₹0</strong><small id="todayDate"></small></div>
+          <div class="pace-row"><span><i class="pace-dot pace-week"></i>This week</span><strong id="weekRemaining">₹0</strong></div>
+          <div class="pace-row"><span><i class="pace-dot pace-month"></i>This month</span><strong id="monthRemaining">₹0</strong></div>
+          <div class="pace-footnote">Based on your everyday spending plan and what you’ve logged.</div>
+        </article>
+      </div>
+      <div class="lower-grid">
+        <article class="card categories-card">
+          <div class="card-heading"><div><div class="eyebrow">A LITTLE STRUCTURE</div><h3>Your monthly spending plan</h3></div><button class="subtle-button" id="editCategoriesButton" type="button">Adjust <span>↗</span></button></div>
+          <div class="category-list" id="categoryList"></div>
+        </article>
+        <article class="card insight-card">
+          <div class="insight-title"><span class="insight-stars">✳</span><div><div class="eyebrow">PENNYWISE SMART NOTES</div><h3>A fresh perspective</h3></div></div>
+          <p id="smartInsight">Add your income and a few expenses to get a helpful note about your month.</p>
+          <div class="insight-foot"><span>Personalized from your numbers</span><span class="insight-live"><i></i> UPDATED NOW</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="transactions-section section-wrap" id="transactions">
+      <div class="section-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> EVERY PENNY HAS A PLACE</div><h2>Your spending, <span class="serif-word">in real time.</span></h2></div><button class="button button-dark" id="openExpenseButton" type="button">＋ Add an expense</button></div>
+      <div class="transactions-grid">
+        <article class="card transaction-card">
+          <div class="card-heading"><div><div class="eyebrow">THE LITTLE THINGS ADD UP</div><h3>Recent spending</h3></div><span class="transaction-total" id="monthSpentLabel">₹0 this month</span></div>
+          <div class="transaction-list" id="transactionList"></div>
+        </article>
+        <article class="card reminder-card">
+          <div class="card-heading"><div><div class="eyebrow">NO SURPRISES, PLEASE</div><h3>Coming up</h3></div><button class="icon-button" id="openReminderButton" type="button" aria-label="Add a reminder">＋</button></div>
+          <div class="reminder-list" id="reminderList"></div>
+          <button class="add-reminder-link" id="addReminderLink" type="button">＋ Add a payment reminder</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="split-section section-wrap" id="split">
+      <div class="split-intro"><div class="eyebrow"><span class="eyebrow-dot"></span> GOOD FRIENDS, CLEAR NUMBERS</div><h2>Split it.<br><span class="serif-word">Forget it.</span></h2><p>Dinner, a weekend away, the shared grocery run. Work out who owes what without the awkward maths.</p><div class="split-decoration">↗</div></div>
+      <article class="card split-card">
+        <div class="split-card-head"><div><div class="eyebrow">THE FAIR-SHARE CALCULATOR</div><h3>Who owes what?</h3></div><span class="split-symbol">÷</span></div>
+        <label class="field-label" for="splitTitle">What are you splitting?</label><input class="text-input" id="splitTitle" type="text" placeholder="e.g. Sunday brunch">
+        <div class="split-input-row"><div><label class="field-label" for="splitAmount">Total bill</label><div class="input-with-prefix"><span>₹</span><input id="splitAmount" type="number" min="0" step="0.01" value="1200" placeholder="0.00"></div></div><div><label class="field-label" for="splitCount">Split between</label><div class="input-with-suffix"><input id="splitCount" type="number" min="1" max="50" value="3"><span>people</span></div></div></div>
+        <div class="split-result" aria-live="polite"><div><span>Everyone pays</span><small id="splitCaption">₹1,200.00 shared fairly</small></div><strong id="splitResult">₹400.00</strong></div>
+        <button class="button button-dark split-button" id="splitCalculateButton" type="button">Calculate the split <span>↗</span></button>
+      </article>
+    </section>
+
+    <section class="how-section section-wrap" id="how-it-works"><div class="eyebrow"><span class="eyebrow-dot"></span> MONEY MANAGEMENT, MINUS THE DRAMA</div><h2>Simple enough for <span class="serif-word">real life.</span></h2><div class="steps-grid"><article><span class="step-number">01</span><div class="step-icon">↙</div><h3>Start with your real numbers</h3><p>Tell Pennywise what comes in, what goes out, and what you’re working towards.</p></article><article><span class="step-number">02</span><div class="step-icon">✳</div><h3>Make a plan that fits</h3><p>Give every rupee a job, from the rent to those just-because little treats.</p></article><article><span class="step-number">03</span><div class="step-icon">↗</div><h3>Keep the good going</h3><p>Log spending as it happens, stay ahead of bills, and adjust as life does.</p></article></div></section>
+
+    <section class="stories-section" id="stories"><div class="stories-inner section-wrap"><div class="stories-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> A LITTLE LOVE FROM THE COMMUNITY</div><h2>It feels good to<br><span class="serif-word">feel good.</span></h2><div class="slider-controls"><button class="slider-arrow" id="storyPrev" aria-label="Previous review" type="button">←</button><span id="storyCount">01 / 03</span><button class="slider-arrow" id="storyNext" aria-label="Next review" type="button">→</button></div></div><div class="story-card"><div class="quote-mark">“</div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote id="reviewQuote">I used to avoid checking my bank account. Now I know what’s coming and actually feel good about it.</blockquote><div class="review-person"><div class="review-avatar" id="reviewAvatar">S</div><div><strong id="reviewName">Sam R.</strong><span id="reviewLocation">Pennywise member</span></div><span class="verified">✳ SAMPLE REVIEW</span></div><small class="review-disclaimer">Illustrative review for this preview — replace with verified customer feedback before publishing.</small></div></div></section>
+
+    <section class="contact-section section-wrap" id="contact"><div class="contact-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> WE’RE ALL EARS</div><h2>Good question.<br><span class="serif-word">We’re here.</span></h2><p>Thought of something that could make money feel a little easier? Drop us a line.</p><a class="contact-email" href="mailto:hello@pennywise.app">hello@pennywise.app <span>↗</span></a></div><form class="card contact-form" id="contactForm"><label for="contactName">Your name</label><input id="contactName" type="text" placeholder="The name your friends use" required><label for="contactEmail">Email address</label><input id="contactEmail" type="email" placeholder="you@example.com" required><label for="contactMessage">What’s on your mind?</label><textarea id="contactMessage" rows="3" placeholder="Tell us anything..." required></textarea><button class="button button-dark" type="submit">Send us a note <span>↗</span></button><p class="form-feedback" id="contactFeedback" aria-live="polite"></p></form></section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-top"><a class="brand footer-brand" href="#home"><span class="brand-mark"><span></span><span></span><span></span></span> pennywise<span class="brand-period">.</span></a><p>A little more intention.<br>A lot more room to live.</p><a href="#home" class="back-top">BACK TO THE TOP ↑</a></div><div class="footer-bottom"><span>© <span id="footerYear"></span> Pennywise. Made for real life.</span><span>Money plans, not money pressure. <b>✳</b></span><a href="mailto:hello@pennywise.app">Privacy & terms</a></div></footer>
+
+  <dialog class="app-dialog" id="expenseDialog"><form id="expenseForm" method="dialog"><div class="dialog-top"><div><div class="eyebrow">A PENNY WELL SPENT</div><h3>Add an expense</h3></div><button class="close-dialog" type="button" data-close aria-label="Close">×</button></div><label for="expenseName">What did you spend on?</label><input id="expenseName" type="text" placeholder="e.g. Fresh fruit from the market" required maxlength="80"><div class="form-row"><div><label for="expenseAmount">How much?</label><div class="input-with-prefix"><span>₹</span><input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div></div><div><label for="expenseCategory">Category</label><select id="expenseCategory"></select></div></div><label for="expenseDate">When?</label><input id="expenseDate" type="date" required><button class="button button-dark dialog-submit" type="submit">Add to my spending <span>↗</span></button></form></dialog>
+
+  <dialog class="app-dialog plan-dialog" id="planDialog"><form id="planForm" method="dialog"><div class="dialog-top"><div><div class="eyebrow">MAKE IT YOURS</div><h3>Adjust your monthly plan</h3></div><button class="close-dialog" type="button" data-close aria-label="Close">×</button></div><label for="planDebt">Loans, EMI & debt payments</label><div class="input-with-prefix"><span>₹</span><input id="planDebt" type="number" min="0" step="1" required></div><div class="plan-editor-list" id="planEditorList"></div><button class="button button-dark dialog-submit" type="submit">Save my plan <span>↗</span></button></form></dialog>
+
+  <dialog class="app-dialog" id="reminderDialog"><form id="reminderForm" method="dialog"><div class="dialog-top"><div><div class="eyebrow">FUTURE YOU SAYS THANKS</div><h3>Add a reminder</h3></div><button class="close-dialog" type="button" data-close aria-label="Close">×</button></div><label for="reminderName">What’s the payment for?</label><input id="reminderName" type="text" placeholder="e.g. Loan repayment to Alex" required maxlength="80"><label for="reminderType">Payment type</label><select id="reminderType"><option value="debt">Loan, EMI or debt repayment</option><option value="family">Friends & family</option><option value="utilities">Monthly bill</option></select><div class="form-row"><div><label for="reminderAmount">Amount</label><div class="input-with-prefix"><span>₹</span><input id="reminderAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div></div><div><label for="reminderDate">Due date</label><input id="reminderDate" type="date" required></div></div><label class="check-row"><input id="reminderRecurring" type="checkbox"> Include in monthly commitments</label><button class="button button-dark dialog-submit" type="submit">Save this reminder <span>↗</span></button></form></dialog>
+
+  <dialog class="app-dialog login-dialog" id="loginDialog"><form id="loginForm" method="dialog"><div class="dialog-top"><div><div class="eyebrow">WELCOME BACK</div><h3>Your money home.</h3></div><button class="close-dialog" type="button" data-close aria-label="Close">×</button></div><p>This demo saves your plan on this device. Sign-in is a visual preview; no account or password is sent anywhere.</p><label for="loginEmail">Email address</label><input id="loginEmail" type="email" placeholder="you@example.com" required><button class="button button-dark dialog-submit" type="submit">Continue <span>↗</span></button><p class="form-feedback" id="loginFeedback" aria-live="polite"></p></form></dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
